@@ -1,3 +1,7 @@
+## 0.9.0
+### Changed
+- fixproj.toml: Bumped `fix_version` to 1.7.0. Depends on minilib-common@0.16.0, minilib-monad@0.14.0.
+
 ## 0.8.0
 ### Changed
 - fixproj.toml: Bumped `fix_version` to 1.6.0. Depends on minilib-common@0.15.0, minilib-monad@0.13.0.
