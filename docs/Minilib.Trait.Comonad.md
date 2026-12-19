@@ -1,6 +1,6 @@
 # Minilib.Trait.Comonad
 
-Defined in minilib-comonad@0.8.0
+Defined in minilib-comonad@0.9.0
 
 Comonad trait and associated functions.
 

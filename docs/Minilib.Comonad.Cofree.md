@@ -1,6 +1,6 @@
 # Minilib.Comonad.Cofree
 
-Defined in minilib-comonad@0.8.0
+Defined in minilib-comonad@0.9.0
 
 ## Values
 
