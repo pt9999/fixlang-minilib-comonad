@@ -1,6 +1,6 @@
 # Minilib.Comonad.Env
 
-Defined in minilib-comonad@0.9.0
+Defined in minilib-comonad@0.10.0
 
 Env comonad. (a.k.a CoReader comonad)
 

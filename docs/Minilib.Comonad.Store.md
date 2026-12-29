@@ -1,6 +1,6 @@
 # Minilib.Comonad.Store
 
-Defined in minilib-comonad@0.9.0
+Defined in minilib-comonad@0.10.0
 
 ## Values
 
