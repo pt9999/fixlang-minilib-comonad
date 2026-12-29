@@ -1,10 +1,9 @@
 module IdentityCTest;
 
 import Minilib.Comonad.IdentityC::{get, make};
-import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase, TestCase::empty};
+import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase};
 import Minilib.Trait.Comonad::Comonad::{extend, extract};
 import Std::{IO, Add::add, Functor::map, ToString::to_string};
-
 
 test_identity_c_functor: TestCase;
 test_identity_c_functor = (
@@ -24,12 +23,12 @@ test_identity_c_comonad = (
     assert_equal("eq", "3", wc.extract)
 );
 
+TEST[main];
 main: IO ();
 main = (
     [
         test_identity_c_functor,
         test_identity_c_comonad,
-        TestCase::empty
     ]
     .run_test_driver
 );

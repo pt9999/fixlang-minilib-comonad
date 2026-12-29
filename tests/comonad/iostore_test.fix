@@ -1,7 +1,7 @@
 module IOStoreTest;
 
 import Minilib.Comonad.IOStore::{IOStore, IOStore::{from_iostate, make, run_io_store}};
-import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase, TestCase::empty};
+import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase};
 import Minilib.Trait.Comonad::Comonad::{extend, extract};
 import Std::{
     ErrMsg, I64, IO, Result, String, Functor::map, 
@@ -86,6 +86,7 @@ test_iostore_comonad_laws = (
 );
 */
 
+TEST[main];
 main: IO ();
 main = (
     [
@@ -94,7 +95,6 @@ main = (
         test_iostore_extract,
         test_iostore_extend,
         //test_iostore_comonad_laws,
-        TestCase::empty
     ]
     .run_test_driver
 );

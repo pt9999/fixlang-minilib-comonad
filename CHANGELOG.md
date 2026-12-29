@@ -1,6 +1,7 @@
 ## 0.10.0
 ### Changed
 - fixproj.toml: Bumped `fix_version` to 1.7.2. Depends on minilib-common@0.17.0, minilib-monad@0.15.0.
+- Incorporated `TEST[...]` syntax for some tests.
 
 ## 0.9.0
 ### Changed

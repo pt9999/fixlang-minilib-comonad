@@ -17,9 +17,10 @@ import Minilib.Monad.Writer::{Writer, MonadWriterIF::tell};
 import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase};
 import Minilib.Trait.Dual::{zapp, Dual::zap};
 import Std::{
-    Array, Arrow, ErrMsg, I64, IO, Identity, Result, String, Tuple2, U64, Add::add, Array::{push_back, to_iter}, 
-    FromString::from_string, Functor::map, IO::{from_runner, println, IOState, IOFail::from_io_result}, 
-    Iterator::fold, Monad::pure, Result::{as_ok, ok}, ToString::to_string, ToU64::u64
+    Array, Arrow, ErrMsg, I64, IO, Identity, Result, String, Tuple2, U64, Add::add, 
+    Array::{push_back, to_iter}, FromString::from_string, Functor::map, 
+    IO::{from_runner, println, IOState, IOFail::from_io_result}, Iterator::fold, Monad::pure, 
+    Result::{as_ok, ok}, ToString::to_string, ToU64::u64
 };
 
 test_zapp: TestCase;
@@ -151,6 +152,7 @@ test_free_cofree_zap = (
     assert_equal("eq2", ((), [10, 12, 20]), (unit, arr))
 );
 
+TEST[main];
 main: IO ();
 main = (
     [

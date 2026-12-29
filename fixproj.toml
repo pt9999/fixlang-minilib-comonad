@@ -21,7 +21,6 @@ files = [
 [build.test]
 opt_level = "basic"
 files = [
-    "tests/test.fix",
     "tests/comonad/cofree_test.fix",
     "tests/comonad/env_test.fix",
     "tests/comonad/identity_c_test.fix",

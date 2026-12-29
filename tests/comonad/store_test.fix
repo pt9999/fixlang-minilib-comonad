@@ -1,7 +1,7 @@
 module StoreTest;
 
 import Minilib.Comonad.Store::{get, store, Store, ComonadStoreIF::{experiment, peek, peeks, pos, seek, seeks}};
-import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase, TestCase::empty};
+import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase};
 import Minilib.Trait.Comonad::Comonad::{duplicate, extend, extract};
 import Std::{
     F64, I64, IO, String, U32, U64, Add::add, Functor::map, Iterator::{range, to_array}, Monad::pure, 
@@ -114,6 +114,7 @@ test_store_comonad_laws = (
     pure()
 );
 
+TEST[main];
 main: IO ();
 main = (
     [
@@ -128,7 +129,6 @@ main = (
         test_store_functor,
         test_store_comonad,
         test_store_comonad_laws,
-        TestCase::empty
     ]
     .run_test_driver
 );

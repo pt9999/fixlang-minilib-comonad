@@ -1,13 +1,12 @@
 module TracedTest;
 
 import Minilib.Comonad.Traced::{Traced, Traced::{run_traced, traced}};
-import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase, TestCase::empty};
+import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase};
 import Minilib.Trait.Comonad::Comonad::{duplicate, extend, extract};
 import Std::{
     Array, IO, String, Add::add, Array::{@, to_iter}, Functor::map, Monad::pure, String::join, 
     ToString::to_string
 };
-
 
 test_traced_functor: TestCase;
 test_traced_functor = (
@@ -50,15 +49,13 @@ test_traced_comonad_laws = (
     pure()
 );
 
+TEST[main];
 main: IO ();
 main = (
     [
         test_traced_functor,
         test_traced_comonad,
         test_traced_comonad_laws,
-        TestCase::empty
     ]
     .run_test_driver
 );
-
-
