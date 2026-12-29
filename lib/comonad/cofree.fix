@@ -1,3 +1,36 @@
+// Cofree Comonad.
+//
+// A Cofree Comonad has a state and a functor of its child Cofree Comonad.
+//
+// # Examples
+// `Cofree Option a` can represent a non-empty list.
+//
+// ```fix
+// let list: Cofree Option I64 =
+//     cofree $ (1, some $
+//       cofree $ (2, some $
+//         cofree $ (3, none())
+//       )
+//     );
+// pure()
+// ```
+//
+// `Cofree Array a` can represent a tree.
+//
+// ```fix
+// let tree: Cofree Array String =
+//     cofree $ ("root", [
+//       cofree $ ("left", [
+//          cofree $ ("leaf1-1", []),
+//          cofree $ ("leaf1-2", []),
+//       ]),
+//       cofree $ ("right", [
+//          cofree $ ("leaf2-1", []),
+//          cofree $ ("leaf2-2", []),
+//       ]),
+//     ]);
+// pure()
+// ```
 module Minilib.Comonad.Cofree;
 
 import Minilib.Trait.Comonad::Comonad;
@@ -7,9 +40,17 @@ type [f: * -> *] Cofree f a = box struct {
     data: (a, f (Cofree f a))
 };
 
+// Creates a Cofree Comonad.
+//
+// # Parameters
+// - `(a, fwa)`: a state and a functor of its child Cofree Comonad.
 cofree: [f: * -> *] (a, f (Cofree f a)) -> Cofree f a;
 cofree = |(a, fwa)| Cofree { data: (a, fwa) };
 
+// Runs a Cofree Comonad.
+//
+// # Parameters
+// - `wa`: a Cofree Comonad
 run_cofree: [f: * -> *] Cofree f a -> (a, f (Cofree f a));
 run_cofree = @data;
 
@@ -35,8 +76,14 @@ impl [f: Functor] Cofree f: Comonad {
 }
 
 trait ComonadCofree = Comonad + ComonadCofreeIF;
+
 trait [w: *->*] w: ComonadCofreeIF {
     type FunctorType w: *->*;
+
+    // Gets the functor of child Cofree Comonad.
+    //
+    // # Parameters
+    // - `wa`: a Cofree Comonad
     unwrap: w a -> FunctorType w (w a);
 }
 
@@ -45,12 +92,53 @@ impl [f: *->*] Cofree f: ComonadCofreeIF {
     unwrap = |Cofree { data: (a, fwa) }| fwa;
 }
 
+// Creates a Cofree Comonad from an unfolding function and a folded data.
+//
+// # Parameters
+// - `h`: an unfolding function
+// - `b`: a folded data
+//
+// # Example
+// ```fix
+// # import Minilib.Trait.Comonad;
+//
+// let h = |arr: Array I64| if arr.@size == 1 { (arr.@(0), none()) } else {
+//            (arr.get_last.as_some, some $ arr.pop_back) };
+// let arr = [1, 2, 3];
+// let list = unfold(h, arr);
+// let list_to_string = fix $ |list_to_string, list| (
+//        let a = list.extract;
+//        a.to_string + ":" + list.unwrap.Functor::map(list_to_string).as_some_or("")
+//  );
+// let str = list.list_to_string;
+// //println(str);;
+// assert_eq(|_|"", "3:2:1:", str)
+// ```
 unfold: [f: Functor] (b -> (a, f b)) -> b -> Cofree f a;
 unfold = |h, b| (
     let (a, fb) = h(b);
     cofree $ (a, fb.map(unfold(h)))
 );
 
+// Creates a Cofree Comonad from a generator function and an initial state.
+//
+// # Parameters
+// - `f`: a generator function
+// - `a`: an initial state
+//
+// # Example
+// ```fix
+// let f = |n:I64| if n <= 1 { [] } else { [n / 2, n - n / 2] };
+// let tree = coiter(f, 5);
+// let tree_to_string = fix $ |tree_to_string, tree| (
+//        let (a, children) = tree.run_cofree;
+//        let arr = [a.to_string] + children.map(tree_to_string);
+//        arr.to_string
+//  );
+// let str = tree.tree_to_string;
+// //println(str);;
+// assert_eq(|_|"", "[5, [2, [1], [1]], [3, [1], [2, [1], [1]]]]", str)
+// ```
 coiter: [f: Functor] (a -> f a) -> a -> Cofree f a;
 coiter = |f, a| (
     let fa = f(a);
